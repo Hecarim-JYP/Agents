@@ -12,6 +12,7 @@
   - 실측 2026-10-20: 스키마 26종이 MariaDB 11.4·12.3 LTS, MySQL 8.4·9.7 LTS에서 그대로 생성되고, MySQL 전용 차이(앱 계정 트리거 ERROR 1419, 같은 테이블 서브쿼리 UPDATE ERROR 1093, 중복 키 메시지의 `테이블.키이름` 형식)와 레시피 SQL 결과가 8.0 때와 같다.
 - 문자셋·정렬: **`utf8mb4` / `utf8mb4_unicode_ci` 고정** (근거: utf8=utf8mb3은 3바이트까지만 저장하는 불완전 UTF-8이라 이모지·일부 한자에서 깨진다. `utf8mb4_0900_ai_ci`는 MariaDB에 없어 MySQL↔MariaDB 이관이 깨지므로 양쪽 지원되는 unicode_ci 채택).
   - `_ci`는 대소문자를 무시하고 비교한다 — 대소문자 구분이 필요한 컬럼(토큰, 외부 시스템 키 등)은 해당 컬럼만 `utf8mb4_bin`으로 예외 선언.
+  - **`CHARSET`만 쓰고 `COLLATE`를 빼면 서버 설정이 적용되지 않는다** — MariaDB는 `DEFAULT CHARSET=utf8mb4`·컬럼 `CHARACTER SET utf8mb4`·`CONVERT(… USING utf8mb4)`에 `utf8mb4_uca1400_ai_ci`(MariaDB 전용)를 붙인다. 서버 기본이 `unicode_ci`여도 그렇다. 그 테이블은 MySQL로 옮길 수 없고, 기존 `unicode_ci` 컬럼과 비교·조인하면 정렬 규칙 혼합 오류가 난다. 아무것도 안 쓴 테이블만 서버 기본을 받는다 — 그래서 7절처럼 둘 다 적는다 (실측 2026-12-07: MariaDB 11.4.14·12.3.4 같은 결과, `character_set_collations` 기본값 때문).
 - **커넥션 문자셋도 utf8mb4로 명시 (STRICT)**: 드라이버 풀 설정에 `charset: 'utf8mb4'` — 테이블만 utf8mb4이고 커넥션이 utf8이면 이모지 저장 시 `Incorrect string value` 에러 또는 깨짐이 발생한다.
 - 시간대: 서버·DB·앱의 시간대를 하나로 통일하고(기본 `Asia/Seoul`) CLAUDE.md에 기록 — 저장은 `DATETIME`, 변환은 앱 계층에서.
 
