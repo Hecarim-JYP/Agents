@@ -92,7 +92,7 @@ location / {
 
 ```dockerfile
 # 빌드 단계 = Playwright 이미지(브라우저 포함) — 태그는 package.json의 playwright 버전과 같게(devDependencies에 정확한 버전으로)
-FROM mcr.microsoft.com/playwright:v1.64.1-noble AS build
+FROM mcr.microsoft.com/playwright:v1.65.2-noble AS build
 WORKDIR /app
 COPY package*.json ./
 RUN npm ci
@@ -106,7 +106,7 @@ FROM nginxinc/nginx-unprivileged:1.30-alpine
 COPY --from=build /app/dist /usr/share/nginx/html
 ```
 
-  - 실측 2026-10-20 (위 구성 그대로 `docker build`): 이미지 안의 `/`·`/about/index.html`에 경로별 제목·본문, `200.html`은 껍데기. 이미지의 Node 메이저는 태그가 정한다 — **v1.64.1-noble = Node 24.21**(LTS 기본값과 같다), v1.56.1-noble = Node 22.20이었다. Playwright를 올리면 이미지 태그도 같이 올린다(버전이 다르면 브라우저를 못 찾는다).
+  - 실측 2026-10-20 (위 구성 그대로 `docker build`): 이미지 안의 `/`·`/about/index.html`에 경로별 제목·본문, `200.html`은 껍데기. Playwright를 올리면 이미지 태그도 같이 올린다(버전이 다르면 브라우저를 못 찾는다). **이미지 안의 Node는 태그로 고정되지 않는다** — 같은 태그를 새 Node로 다시 빌드한다(실측: `v1.64.1-noble`이 2026-10-20 Node 24.21 → 2026-12-07 Node 26.13. `v1.65.2-noble` = Node 26.14). 빌드 단계의 Node 메이저가 중요하면 태그 대신 digest(`@sha256:…`)로 고정한다.
   - CI에서 프리렌더하고 `dist`만 이미지에 넣는 방식도 된다 — 그때는 CI의 Playwright 버전과 브라우저 설치를 CI가 맡는다.
 - React 18의 `createRoot`는 프리렌더된 DOM을 지우고 다시 그린다 — 화면은 정상이다(실측: `#content` 1개, 콘솔 에러 0).
 

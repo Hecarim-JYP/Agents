@@ -12,7 +12,7 @@
   - Boot 4는 스타터·테스트 이름이 바뀌었다: `spring-boot-starter-webmvc`(옛 `-web`), 테스트는 기술별 스타터 `spring-boot-starter-webmvc-test`(옛 `-test` 하나로 끝나지 않는다), Flyway 자동 설정도 `spring-boot-starter-flyway`. JSON은 **Jackson 3**(`tools.jackson` 패키지 — 애노테이션은 `com.fasterxml.jackson.annotation` 그대로).
 - **Gradle wrapper(`gradlew` + `gradle/wrapper/*.jar`)를 저장소에 포함**한다 — CI·다른 기기에서 로컬 Gradle 설치 없이 빌드하기 위함. 확보 방법 두 가지:
   1. Spring Initializr 산출물 사용 (기본)
-  2. 로컬에 Gradle이 없고 Initializr도 못 쓸 때: **컨테이너로 생성** — `docker run --rm -v "$PWD:/app" -w /app gradle:9-jdk25 gradle wrapper --gradle-version 9.8.2` (2026-07-14 검증, 태그는 2026-10-20 JDK 25로 갱신)
+  2. 로컬에 Gradle이 없고 Initializr도 못 쓸 때: **컨테이너로 생성** — `docker run --rm -v "$PWD:/app" -w /app gradle:9-jdk25 gradle wrapper --gradle-version 9.9.3` (2026-07-14 검증, 태그는 2026-10-20 JDK 25로·버전은 2026-12-07 갱신)
 - ⚠ **Windows에서 생성한 `gradlew`는 실행 비트가 유실된다** — Linux CI/컨테이너에서 `Permission denied`로 깨진다. 조치: `git update-index --chmod=+x gradlew` 커밋 또는 Dockerfile/CI에서 `chmod +x gradlew`.
 - **데이터 접근은 프로젝트 시작 시 사용자에게 묻는다** (scaffolds/default.md 체크리스트 24 — 리포지토리 계층·의존성·Boot 버전 제약이 통째로 갈리는 되돌리기 어려운 결정이다). 선택지와 근거:
   - **(a) `JdbcClient`** (Spring JDBC, **기본**) — 순수 SQL 유지(sql.md 스타일 그대로), Spring 1st-party라 Boot 버전 호환 문제가 없다. CRUD·조회 위주면 이걸로 충분하다.

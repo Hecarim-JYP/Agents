@@ -185,7 +185,7 @@
 | 항목 | 값 | 근거 |
 |---|---|---|
 | 운영 개시일 | <미정> | 정기 점검 기한의 기준 (YYYY-MM-DD) |
-| 런타임·DB 버전과 지원 종료일 | <미정> | general.md 8-1절 — 예: Node 26 (2029-04-30) / Java 25 (2031-09-30) / MariaDB 11.4 (2029-05-29). 종료 6개월 전 업그레이드 계획 |
+| 런타임·DB 버전과 지원 종료일 | <미정> | general.md 8-1절 — 예: Node 26 (2029-04-30) / Java 25 (2031-09-30) / MariaDB 12.3 (2029-06-12). 종료 6개월 전 업그레이드 계획 |
 | 운영 서버·DB 식별자 | <미정> | 체크리스트 25, testing.md 6-1절 |
 | 가동 감시 — 헬스 URL·감시 주체·연락처 | <미정> | ops.md 7절 |
 | 운영 감시 URL·알림 수신자 | <미정> | batch.md 3-1절 — 수신자는 개발팀 |
@@ -309,7 +309,7 @@ jobs:
     defaults: { run: { working-directory: server } }
     services:
       db-test:
-        image: mariadb:11.4
+        image: mariadb:12.3
         env:
           MARIADB_DATABASE: app_test
           MARIADB_USER: app
@@ -434,7 +434,7 @@ jobs:
           chmod +x gradlew
           ./gradlew -q -I gradle/osv-lock.gradle dependencies --configuration runtimeClasspath --write-locks --no-daemon
       - run: |
-          curl -sSfL -o "$RUNNER_TEMP/osv-scanner" https://github.com/google/osv-scanner/releases/download/v2.7.0/osv-scanner_linux_amd64
+          curl -sSfL -o "$RUNNER_TEMP/osv-scanner" https://github.com/google/osv-scanner/releases/download/v2.7.1/osv-scanner_linux_amd64
           chmod +x "$RUNNER_TEMP/osv-scanner"
           rc=0
           "$RUNNER_TEMP/osv-scanner" scan source -L gradle.lockfile --format json > "$RUNNER_TEMP/osv.json" || rc=$?

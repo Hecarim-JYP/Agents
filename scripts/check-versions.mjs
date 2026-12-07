@@ -38,9 +38,9 @@ const FILES = [
 
 // 정책상 최신이 아닌 쪽을 고른 고정 — 사유와 재검토 기한 (키: "종류:이름")
 const HOLDS = {
-  'image:mariadb': {
-    until: '2027-04-21',
-    reason: '11.4 LTS 유지 — 12.3 LTS와 지원 종료일이 2주 차이라 출시 2년이 넘은 쪽을 택함 (2026-10-20 결정, database.md 1절)',
+  'gradle-plugin:org.springframework.boot': {
+    until: '2027-01-31',
+    reason: '4.1.x 유지 — 4.2.0에 짝인 mybatis-spring-boot-starter 4.2가 아직 없다(2026-12-07 최신 4.1.0). 나오면 함께 올린다 (general.md 8-1절)',
   },
 };
 

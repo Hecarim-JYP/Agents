@@ -90,7 +90,7 @@ doc.addPage().drawText('거래명세서', { font, size: 14, x: 50, y: 780 });
 | 구성 | React + Express | Spring |
 |---|---|---|
 | 화면 인쇄 | 출력 전용 라우트 + 인쇄 CSS (3-1절) + `window.print()` | 프론트 동일 |
-| 서버 PDF | 작업자: Playwright 이미지(`mcr.microsoft.com/playwright:v1.64.1-noble` — Node 24, seo.md 3-3절과 같은 태그 규칙) + `page.pdf` | 같은 작업자를 HTTP로 호출하거나, 단순 양식은 PDFBox `PDType0Font.load` (3-3절 실측) |
+| 서버 PDF | 작업자: Playwright 이미지(`mcr.microsoft.com/playwright:v1.65.2-noble` — Node 26, seo.md 3-3절과 같은 태그 규칙) + `page.pdf` | 같은 작업자를 HTTP로 호출하거나, 단순 양식은 PDFBox `PDType0Font.load` (3-3절 실측) |
 | 직접 그리기 | pdf-lib + fontkit `subset: true` | PDFBox 3.x |
 | 내려주기 | `Content-Type: application/pdf` + `Content-Disposition: attachment` (upload-security.md 3-3절) | 동일 |
 
