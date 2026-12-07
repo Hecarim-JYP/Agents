@@ -2,7 +2,7 @@
 
 <!-- 프로젝트 CLAUDE.md에서 @로 import해서 사용:
      @~/.claude/jyp/rules/dev-rules.md
-     컨벤션 STRICT·MANDATORY 요약 확인일: 2026-10-27 — 컨벤션에 이보다 늦게 확정된 항목이 생기면 저장소 CI(check-rules-sync)가 실패한다 -->
+     컨벤션 STRICT·MANDATORY 요약 확인일: 2026-12-07 — 컨벤션에 이보다 늦게 확정된 항목이 생기면 저장소 CI(check-rules-sync)가 실패한다 -->
 
 ## 소통
 - 설명과 보고는 한국어, 코드와 기술 용어는 영어 원문 유지
@@ -29,7 +29,7 @@
 ## 코딩 컨벤션과 스캐폴드
 - 코드 작성 시 `~/.claude/jyp/conventions/general.md`의 범용 컨벤션을 따른다 (기존 코드베이스 스타일이 우선)
 - 구현 구조는 `~/.claude/jyp/conventions/patterns.md`(계층 분리·책임 배치·신뢰 경계)를 따른다
-- **런타임·플랫폼 버전은 LTS 우선** — `~/.claude/jyp/conventions/general.md` 8-1절 (비LTS 금지, 선택한 버전·지원 종료일을 CLAUDE.md에 기록, 기억으로 버전을 정하지 않고 템플릿·컨벤션의 검증된 값을 쓴다)
+- **버전은 검증된 최신** — `~/.claude/jyp/conventions/general.md` 8-1절 (LTS가 있으면 가장 새 LTS·없으면 가장 새 정식 버전, 비LTS·사전 릴리스 금지, 못 올리는 것은 사유·기한을 적고 고정, 선택한 버전·지원 종료일을 CLAUDE.md에 기록, 기억으로 버전을 정하지 않고 템플릿·컨벤션의 검증된 값을 쓴다)
 - 스택별 추가 적용: SQL은 `sql.md`, DB 스키마 설계·운영은 `database.md`(네이밍·공통 컬럼·타입·인덱스/제약), Express/Node 서버는 `express.md`, Spring Boot 서버는 `spring.md`, React 클라이언트는 `react.md`
 - DB 기초 테이블(인증·권한, 공통코드, 파일 메타, 감사 로그, schema_migrations)은 새로 설계하지 말고 `~/.claude/jyp/schemas/`의 표준 DDL을 복사·조정해서 시작한다
 - 자동화 테스트는 `~/.claude/jyp/conventions/testing.md`를 따른다 — **테스트 DB 사용 여부(0절)에 따라 실제 DB 검증 또는 쿼리 목킹**, **병렬 테스트가 같은 테스트 DB를 동시에 쓰지 않게(STRICT)** — Node는 워커마다 테스트 DB(testing.md 0절), Spring은 테스트 DB 클래스 잠금·`@WebMvcTest`는 컨트롤러당 한 클래스(spring.md 7절), 핵심 로직 변경 시 테스트 동반 작성, 못 썼으면 보고·changelog에 "테스트 미작성" 명시 + 백로그 `TEST-` 항목 추가 (게이트+기록). **운영 DB는 어떤 테스트·검증에도 사용 금지**, 자동화 테스트는 테스트 DB 전용, 개발 DB 실동작 검증은 삭제·DDL 금지 (6절)

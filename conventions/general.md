@@ -69,13 +69,15 @@
 - 새 의존성 추가 기준: 활발히 유지보수되는가, 대안 대비 이득이 명확한가. 추가 전 사용자에게 보고.
 - 버전은 잠근다 (lock 파일 커밋).
 
-### 8-1. 런타임·플랫폼 버전 — LTS 우선 (MANDATORY, 2026-10-20 확정)
+### 8-1. 런타임·플랫폼·라이브러리 버전 — 검증된 최신 (MANDATORY, 2026-12-07 개정 — 2026-10-20 확정)
 
-- **LTS가 있는 구성요소(Node.js·Java·MariaDB·MySQL 등)는 LTS만 쓴다.** 기본값은 **프로젝트 시작 시점에 지원 종료가 3년 이상 남은 LTS 중 가장 새것**이되, 이 저장소에서 스택을 검증한 버전(아래 "값이 정해진 곳"에 적힌 값)이어야 한다. 비LTS(Node 홀수 메이저, Java 비LTS, MariaDB 단기 지원 릴리스, MySQL Innovation 릴리스)는 쓰지 않는다.
-- **LTS가 없는 구성요소**는 지원 중인 최신 정식 마이너(Spring Boot — OSS 지원 기간이 가장 긴 것), 안정 계열(nginx 짝수 마이너), 현행 메이저(Express·Gradle·React·Vite·ESLint)를 쓴다. 호환성 때문에 최신이 아닌 버전에 고정하면(예: ESLint 호환 때문에 TypeScript를 한 메이저 낮게) **고정 사유를 템플릿 주석과 CLAUDE.md에 적는다** — 사유가 없는 고정은 낡은 값과 구별되지 않는다.
-- 프로젝트 CLAUDE.md "프로젝트 참고사항"에 **선택한 버전과 지원 종료일**을 기록하고, **지원 종료 6개월 전에 업그레이드를 계획**한다(작업 정리 때 확인). 지원 기간 출처: 각 프로젝트 공식 일정(Node.js Release 일정표, Adoptium, MariaDB·MySQL 정책) 또는 endoflife.date.
+- **LTS가 있는 구성요소(Node.js·Java·MariaDB·MySQL 등)는 가장 새 LTS를 쓴다.** 새 LTS가 나오면(Node는 LTS 진입 시점) 이 저장소에서 스택을 다시 검증한 뒤 기본값을 올린다 — 검증 전의 버전은 쓰지 않는다(아래 "값이 정해진 곳"의 값이 검증된 값이다). 비LTS(Node 홀수 메이저, Java 비LTS, MariaDB 단기 지원 릴리스, MySQL Innovation 릴리스)는 쓰지 않는다.
+- **LTS가 없는 구성요소**(Spring Boot·Express·React·Vite·ESLint·Gradle 등 라이브러리·도구)는 **가장 새 정식 버전**을 쓴다 — Spring Boot는 최신 정식 마이너, nginx는 안정 계열(짝수 마이너). 사전 릴리스(alpha·beta·RC·milestone)는 쓰지 않는다.
+- **올리지 못하는 것만 예외로 고정한다** — 짝이 되는 의존성이 아직 대응하지 않을 때(Spring Boot 새 마이너에 맞는 MyBatis 스타터가 없음, typescript-eslint가 새 TypeScript를 지원하지 않음)나 검증에서 동작이 달라졌을 때. **고정 사유와 다시 볼 기한**을 템플릿 주석과 CLAUDE.md에 적는다 — 사유 없는 고정은 낡은 값과 구별되지 않는다. 짝으로 움직이는 의존성(Spring Boot·MyBatis 스타터, querydsl-jpa·querydsl-apt, eslint·@eslint/js)은 함께 올린다.
+- 적용 범위는 **새 프로젝트의 기본값(템플릿)**이다. 이미 운영 중인 프로젝트는 새 버전이 나올 때마다 따라가지 않는다 — 프로젝트 CLAUDE.md "운영 정보"에 **선택한 버전과 지원 종료일**을 기록하고, **지원 종료 6개월 전에 업그레이드를 계획**한다(작업 정리 때 확인). 템플릿 변경 중 기존 프로젝트에 옮겨야 하는 것은 `/project-upgrade`가 옮긴다. 지원 기간 출처: 각 프로젝트 공식 일정(Node.js Release 일정표, Adoptium, MariaDB·MySQL 정책) 또는 endoflife.date.
 - 값이 정해진 곳 — 값은 여기에 다시 쓰지 않는다(SSOT): Node → docker.md 2절 Dockerfile·scaffolds/default.md CI 템플릿 / Java → spring.md 0절·`scaffolds/templates/build.gradle` / MariaDB → `scaffolds/templates/docker-compose.yml` / MySQL 호환 기준 → database.md 1절 / Spring Boot → spring.md 0절.
 - 근거 (2026-10-20 대조): 기본값이 "LTS이긴 하지만 곧 끝나는 버전"으로 남아 있었다 — Node 22(유지보수 단계, 2027-04-30 종료), 이 저장소 자체 CI는 이미 지원이 끝난 Node 20, MySQL 호환 검증은 이미 지원이 끝난 8.0이었다. 고정값은 아무도 고치지 않으면 조용히 낡는다.
+- 근거 (2026-12-07 개정): 이전 기준 "지원 종료가 3년 이상 남은 LTS 중 가장 새것"은 Node에서 성립할 수 없었다(LTS 기간이 약 30개월 — 26도 진입 시점에 2.5년) — 실제로는 가장 새 LTS로 운영하고 있었다. 구성요소마다 다른 판단(MariaDB는 지원 기간 차이가 2주인데 출시가 오래된 11.4에 머묾)을 "검증된 가장 새 LTS·정식 버전 + 사유 있는 예외"로 하나로 묶었다(사용자 결정).
 
 ## 9. 규칙 문서화 (메타 규칙)
 
