@@ -55,7 +55,7 @@
 | install.sh | exit 0, 설치되는 바뀐 파일이 저장소와 같음 |
 | 인코딩 | 바꾼 파일에 BOM·CRLF 없음 |
 
-- main에는 반영하지 않았다(예약 작업 지시 — 사용자 승인 후).
+- 예약 작업은 작업 브랜치까지만 push했다(main은 사용자 승인 후). main 반영: 2026-12-14 02:07 UTC push(aee1ad9 → 2e9329a), main CI(verify·verify-windows·template-audit) 통과.
 
 ---
 
